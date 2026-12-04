@@ -27,7 +27,7 @@ input:not([type=radio]),select{width:100%;height:48px;padding:0 13px;border:1px 
 select{background:#121317 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23c9cbd1' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") 14px 50% no-repeat;padding-left:36px}
 select:invalid{color:#9a9da6}option{color:#fff}
 input::placeholder{color:#8b8e97;font-weight:500}
-#phone{direction:ltr;text-align:right;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+#phone,#mail{direction:ltr;text-align:right;font-variant-numeric:tabular-nums;letter-spacing:.02em}
 #other{margin-top:8px}
 input:focus,select:focus{outline:2px solid #ffbe2e;outline-offset:-1px;border-color:#0000}
 .y{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
@@ -55,6 +55,7 @@ dt{color:#ffbe2e;font-size:14px;flex:none}dd{text-align:left;overflow-wrap:anywh
 <form id="form" novalidate>
   <div class="f"><label for="name">الاسم بالكامل</label><input id="name" autocomplete="name" maxlength="80" aria-describedby="e-name"><p class="e" id="e-name"></p></div>
   <div class="f"><label for="phone">رقم الموبايل</label><input id="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="01xxxxxxxxx" aria-describedby="e-phone"><p class="e" id="e-phone"></p></div>
+  <div class="f"><label for="mail">الجيميل</label><input id="mail" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="100" placeholder="name@gmail.com" aria-describedby="e-mail"><p class="e" id="e-mail"></p></div>
   <div class="f"><label for="college">الكلية</label><select id="college" required aria-describedby="e-college"><option value="" disabled selected hidden>اختار كليتك</option></select><input id="other" maxlength="80" placeholder="اكتب اسم الكلية أو المعهد" aria-label="اسم الكلية أو المعهد" hidden><p class="e" id="e-college"></p></div>
   <fieldset class="f"><legend>الفرقة</legend><div class="y" id="year"></div><p class="e" id="e-year"></p></fieldset>
   <button id="send">سجّل</button><p class="e" id="e-send" role="alert"></p>
@@ -65,7 +66,7 @@ dt{color:#ffbe2e;font-size:14px;flex:none}dd{text-align:left;overflow-wrap:anywh
 <script>
 // The answers go to a Google Form, which writes them in the registration sheet at once.
 const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSekROuhk2ynfHQ_OMlKdMtPTtc432Sy-V-PHpFjWJd-huiFHg/formResponse';
-const ENTRY = { name: 1978545704, phone: 1979616066, college: 261782535, year: 1958452307 };
+const ENTRY = { name: 1978545704, phone: 1979616066, college: 261782535, year: 1958452307, mail: 532877152 };
 const COLLEGES = ['حاسبات ومعلومات', 'ذكاء اصطناعي', 'هندسة', 'علوم', 'تجارة', 'آداب', 'ألسن', 'حقوق', 'تربية', 'تربية نوعية', 'تربية رياضية', 'زراعة', 'طب', 'طب أسنان', 'صيدلة', 'علاج طبيعي', 'طب بيطري', 'تمريض', 'علوم الثروة السمكية'], OTHER = 'كلية أو معهد تاني';
 const YEARS = [['1', 'الأولى'], ['2', 'التانية'], ['3', 'التالتة'], ['4', 'الرابعة'], ['5', 'الخامسة'], ['خريج', 'خريج']];
 const $ = id => document.getElementById(id), form = $('form');
@@ -77,21 +78,21 @@ const clean = s => s.replace(/[\u0000-\u001f‎‏‪-‮]/g, ' ').replace(/\s+/
 const digits = s => s.replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 1776).replace(/\D/g, '').replace(/^(00)?20(?=1\d{9}$)/, '0');
 function err(k, t) { $('e-' + k).textContent = t; $('e-' + k).closest('.f')?.classList.toggle('bad', !!t); return !t; }
 function read() {
-  const p = digits($('phone').value), c = $('college').value;
-  return { name: clean($('name').value), phone: /^01[0125]\d{8}$/.test(p) ? p.replace(/(...)(....)(....)/, '$1 $2 $3') : '', college: c === OTHER ? clean($('other').value) : c, year: form.year.value };
+  const p = digits($('phone').value), c = $('college').value, m = $('mail').value.replace(/[\s\u200e\u200f\u202a-\u202e]/g, '').toLowerCase(), mail = m && !m.includes('@') ? m + '@gmail.com' : m;
+  return { name: clean($('name').value), phone: /^01[0125]\d{8}$/.test(p) ? p.replace(/(...)(....)(....)/, '$1 $2 $3') : '', college: c === OTHER ? clean($('other').value) : c, year: form.year.value, mail: /^[a-z0-9][\w.+-]*@[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(mail) ? mail : '' };
 }
 form.oninput = ev => { const k = ev.target.name || (ev.target.id === 'other' ? 'college' : ev.target.id); err(k, ''); };
 form.onsubmit = async ev => {
   ev.preventDefault(); if ($('send').disabled) return;
-  const v = read(), ok = [err('name', v.name.includes(' ') ? '' : 'اكتب اسمك بالكامل'), err('phone', v.phone ? '' : 'الرقم لازم يكون 11 رقم ويبدأ بـ 01'), err('college', v.college ? '' : $('college').value ? 'اكتب اسم الكلية' : 'اختار كليتك'), err('year', v.year ? '' : 'اختار الفرقة')];
+  const v = read(), ok = [err('name', v.name.includes(' ') ? '' : 'اكتب اسمك بالكامل'), err('phone', v.phone ? '' : 'الرقم لازم يكون 11 رقم ويبدأ بـ 01'), err('mail', v.mail ? '' : 'اكتب الجيميل صح، زي name@gmail.com'), err('college', v.college ? '' : $('college').value ? 'اكتب اسم الكلية' : 'اختار كليتك'), err('year', v.year ? '' : 'اختار الفرقة')];
   if (ok.includes(false)) { const f = form.querySelector('.bad'); (f.querySelector('#other:not([hidden])') || f.querySelector('input,select')).focus(); return; }
   err('send', ''); $('send').disabled = true; $('send').textContent = 'بيتسجل…';
   const data = new URLSearchParams(Object.entries(ENTRY).map(([k, id]) => ['entry.' + id, v[k]])), stop = new AbortController(), t = setTimeout(() => stop.abort(), 20000);
   try {
     await fetch(FORM, { method: 'POST', mode: 'no-cors', credentials: 'omit', body: data, signal: stop.signal });
     $('done').querySelector('h2').textContent = `اتسجلت يا ${v.name.split(' ')[0]}`;
-    $('done').querySelector('dl').replaceChildren(...[['الاسم', v.name], ['الموبايل', v.phone], ['الكلية', v.college], ['الفرقة', v.year]].map(([a, b]) => {
-      const d = document.createElement('div'), x = document.createElement('dt'), y = document.createElement('dd'); x.textContent = a; y.textContent = b; if (a === 'الموبايل') y.dir = 'ltr'; d.append(x, y); return d; }));
+    $('done').querySelector('dl').replaceChildren(...[['الاسم', v.name], ['الموبايل', v.phone], ['الجيميل', v.mail], ['الكلية', v.college], ['الفرقة', v.year]].map(([a, b]) => {
+      const d = document.createElement('div'), x = document.createElement('dt'), y = document.createElement('dd'); x.textContent = a; y.textContent = b; if (b === v.phone || b === v.mail) y.dir = 'ltr'; d.append(x, y); return d; }));
     form.hidden = $('lead').hidden = true; $('done').hidden = false; scrollTo(0, 0); $('done').focus({ preventScroll: true });
   } catch { err('send', 'البيانات موصلتش. اتأكد من النت ودوس سجّل تاني.'); }
   clearTimeout(t); $('send').disabled = false; $('send').textContent = 'سجّل';
