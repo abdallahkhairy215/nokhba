@@ -3,65 +3,155 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تسجيل كورس Front-End | El Nokhba</title>
+<title>El Nokhba | تسجيل كورس Front-End</title>
 <meta name="description" content="سجّل بياناتك في كورس Front-End Development (Angular) في النخبة.">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#040b30">
 <meta name="robots" content="noindex">
+<meta property="og:title" content="El Nokhba Learning Center">
+<meta property="og:description" content="سجّل بياناتك في كورس Front-End Development (Angular)">
+<meta property="og:image" content="https://abdallahkhairy215.github.io/nokhba/share.png">
 <link rel="icon" href="logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500..800&family=Space+Grotesk:wght@600..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500..800&family=Montserrat:wght@500..800&display=swap">
 <style>
-*{box-sizing:border-box;margin:0}
-html{background:#000;color-scheme:dark}
-body{font:600 15px/1.5 Cairo,Tahoma,sans-serif;color:#fff;max-width:440px;min-height:100dvh;margin:auto;padding:0 20px 28px;position:relative}
-.desk{position:absolute;inset:0 0 auto;width:100%;height:205px;object-fit:cover;object-position:50% 12%;-webkit-mask:linear-gradient(#000 60%,#0000 97%);mask:linear-gradient(#000 60%,#0000 97%)}
-header{position:relative;padding-top:186px;display:flex;align-items:center;gap:12px}
-header img{width:50px;height:50px;border-radius:50%;flex:none}
-h1{white-space:nowrap;font:700 clamp(13px,4.2vw,18px)/1.4 "Space Grotesk",Cairo,sans-serif;direction:ltr;text-align:right;letter-spacing:-.01em}
-h1 span{color:#ff3540}
-header p{font-size:13px;color:#c9cbd1;line-height:1.5}
-form,#done{position:relative;margin-top:18px}
-label,legend{display:block;font-size:13px;font-weight:700;color:#ffbe2e;margin-bottom:5px;padding:0}
-.f{margin-bottom:14px;border:0;padding:0;min-width:0}
-input:not([type=radio]),select{width:100%;height:48px;padding:0 13px;border:1px solid #3a3c43;border-radius:7px;background:#121317;color:#fff;font:600 16px Cairo,Tahoma,sans-serif;appearance:none;-webkit-appearance:none}
-select{background:#121317 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23c9cbd1' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") 14px 50% no-repeat;padding-left:36px}
-select:invalid{color:#9a9da6}option{color:#fff}
-input::placeholder{color:#8b8e97;font-weight:500}
-#phone,#mail{direction:ltr;text-align:right;font-variant-numeric:tabular-nums;letter-spacing:.02em}
-#other{margin-top:8px}
-input:focus,select:focus{outline:2px solid #ffbe2e;outline-offset:-1px;border-color:#0000}
-.y{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-.y label{margin:0;color:#fff;font-size:15px;position:relative}
-.y input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0}
-.y span{display:grid;place-items:center;height:46px;border:1px solid #3a3c43;border-radius:7px;background:#121317}
-.y input:checked+span{background:#ffbe2e;border-color:#ffbe2e;color:#141414}
-.y input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
-.e{color:#ff8087;font-size:13px;margin-top:4px}.e:empty{display:none}
-.bad input:not([type=radio]),.bad select,.bad .y span{border-color:#ff5560}
-button{width:100%;height:52px;border:0;border-radius:7px;background:#d90f1c;color:#fff;font:800 17px Cairo,Tahoma,sans-serif;cursor:pointer;margin-top:4px}
-button:active{background:#b50b16}button:disabled{opacity:.6}
-button:focus-visible{outline:2px solid #fff;outline-offset:2px}
-#done h2{font-size:22px;font-weight:800;line-height:1.4;overflow-wrap:anywhere}#done>p{color:#c9cbd1;margin-bottom:16px}
-dl{border-top:1px solid #33353b}dl div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #33353b}
-dt{color:#ffbe2e;font-size:14px;flex:none}dd{text-align:left;overflow-wrap:anywhere;min-width:0}
-#again{background:none;border:1px solid #3a3c43;font-size:15px;font-weight:700;margin-top:20px}
+/* IDEA     the logo, switched on: its circuit line runs down the form and lights up field by field
+   COLOUR   navy #040b30, white, the logo's blues #0c3ce4 to #0c9cfc
+   TYPE     Montserrat (as in the logo) + Cairo */
+:root{color-scheme:light;--navy:#040b30;--blue:#0c3ce4;--sky:#0c9cfc;--ink:#0a1238;--soft:#4c5680;--line:#c9d2ec;--bad:#c8102e}
+*,:after{box-sizing:border-box;margin:0;min-width:0}
+html{background:var(--navy)}
+body{font:600 16px/1.55 Cairo,Tahoma,sans-serif;color:var(--ink);min-height:100dvh;display:grid;grid-template-rows:auto 1fr;overflow-x:clip}
+.en{font-family:Montserrat,Arial,sans-serif;direction:ltr}
 [hidden]{display:none!important}
+.defs{position:absolute;width:0;height:0}
+
+/* brand */
+.brand{--r:max(20px,50vw - 220px);--w:176px;position:relative;height:262px;background:radial-gradient(90% 120% at 12% 40%,#0b2a9c,#071a66 42%,var(--navy) 82%);color:#fff;overflow:hidden}
+.n{position:absolute;display:block}
+.brand .n{right:calc(var(--r) + var(--w) + 20px);top:-12px;height:292px}
+.words{position:absolute;right:var(--r);top:26px;width:var(--w);text-align:left}
+.name{font-weight:800;font-size:21px;line-height:1.1;letter-spacing:.01em}
+.name small{display:block;font-weight:600;font-size:10.6px;letter-spacing:.2em;color:#7cc4ff;margin-top:5px;white-space:nowrap}
+.slogan{margin-top:20px;font-weight:700;font-size:33px;line-height:1.14;letter-spacing:-.025em}
+.slogan span{display:block}
+.slogan span:nth-child(2){color:#39a9ff}
+.wire{position:absolute;right:calc(var(--r) - 20px);bottom:0;width:230px;height:44px;fill:none;stroke:#39a9ff;stroke-width:2}
+body:has(#done:not([hidden])) .wire{display:none}
+.l{animation:l .7s cubic-bezier(.2,.8,.2,1)}
+.r{animation:r .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes l{from{transform:translate(-120px,-76px)}}
+@keyframes r{from{transform:translate(120px,76px)}}
+@media(prefers-reduced-motion:reduce){.l,.r{animation:none}}
+
+/* form */
+main{background:#fff;padding:0 20px 26px}
+.in{max-width:440px;margin:auto}
+.f,.top{position:relative;padding-right:27px;border:0}
+.f{padding-bottom:15px}
+.top{padding-top:20px;padding-bottom:16px}
+.f:before,.top:before{content:"";position:absolute;right:5px;top:0;bottom:0;width:2px;background:var(--line)}
+.top:before{background:#39a9ff}
+.f:after{content:"";position:absolute;right:0;top:6px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #8fa0d2;transition:background .25s,border-color .25s,box-shadow .25s}
+.f.ok:before{background:linear-gradient(var(--sky),var(--blue))}
+.f.ok:after{background:var(--blue);border-color:var(--blue);box-shadow:0 0 0 4px #0c9cfc33}
+h1{font-size:21px;font-weight:800;line-height:1.35}
+.top p{color:var(--soft);font-size:15px;margin-top:2px}
+.top p .en{display:inline-block;font-weight:600;font-size:14px}
+label{display:block;font-size:14px;font-weight:700;margin-bottom:5px;padding:0}
+input:not([type=radio]),select{width:100%;height:48px;padding:0 13px;border:1.5px solid #a9b6dc;border-radius:6px;background:#fff;color:var(--ink);font:600 16px Cairo,Tahoma,sans-serif;appearance:none;-webkit-appearance:none}
+select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230c3ce4' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") 14px 50% no-repeat;padding-left:36px}
+select:invalid{color:#66709a}
+option{color:var(--ink)}
+input::placeholder{color:#66709a;font-weight:500}
+#phone,#mail{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+#other{margin-top:8px}
+input:focus,select:focus{outline:2.5px solid var(--sky);outline-offset:-1px;border-color:#0000}
+.y{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.y label{margin:0;font-size:15px;position:relative;cursor:pointer}
+.y input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0}
+.y span{display:grid;place-items:center;height:46px;border:1.5px solid #a9b6dc;border-radius:6px}
+.y input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
+.y input:focus-visible+span{outline:2.5px solid var(--sky);outline-offset:2px}
+.e{color:var(--bad);font-size:14px;margin-top:4px}
+.e:empty{display:none}
+.bad input:not([type=radio]),.bad select,.bad .y span{border-color:var(--bad)}
+button{width:100%;height:54px;border:0;border-radius:6px;background:linear-gradient(90deg,#0b6cf2,#0c3ce4);color:#fff;font:800 18px Cairo,Tahoma,sans-serif;cursor:pointer}
+button:hover{background:#0c3ce4}
+button:active{background:#0929a8}
+button:disabled{opacity:.65}
+button:focus-visible{outline:2.5px solid var(--sky);outline-offset:3px}
+
+/* after registering */
+#done{padding-top:24px;outline:0}
+#done>p{color:var(--soft);margin:2px 0 16px}
+#done h1{font-size:24px;overflow-wrap:anywhere}
+.card{position:relative;overflow:hidden;border-radius:10px;padding:18px 18px 8px;color:#fff;background:radial-gradient(90% 130% at 0 30%,#0b2a9c,#071a66 45%,var(--navy))}
+.card header{display:flex;align-items:center;gap:10px;direction:ltr;padding-bottom:14px}
+.card .n{position:static;height:44px}
+.card .name{font-size:17px}
+.card .name small{font-size:8.6px}
+dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #ffffff2b}
+dt{color:#9fd3ff;font-size:14px;flex:none}
+dd{text-align:left;overflow-wrap:anywhere}
+#again{background:#fff;color:var(--blue);border:1.5px solid #a9b6dc;font-size:16px;font-weight:700;margin-top:16px;height:50px}
+
+footer{max-width:440px;margin:26px auto 0;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+footer a{color:var(--blue);font-weight:700;text-decoration:none;white-space:nowrap}
+footer a:hover{text-decoration:underline}
+
+@media(max-width:350px){.brand{--w:152px}.slogan{font-size:28px}.name{font-size:18px}.name small{font-size:9px}}
+@media(min-width:860px){
+ body{grid-template:1fr/minmax(0,1fr) minmax(0,1.1fr)}
+ main{padding:34px 5vw;display:flex;flex-direction:column;justify-content:center}
+ .in,footer{width:100%;margin-inline:auto}
+ .in{margin-block:0}
+ .brand{height:100vh;position:sticky;top:0}
+ .brand .n{height:78vh;left:8%;right:auto;top:-9vh}
+ .words{right:auto;left:8%;top:auto;bottom:7vh;width:auto}
+ .name{font-size:30px}.name small{font-size:15.2px}
+ .slogan{font-size:clamp(26px,2.75vw,50px);margin-top:20px;white-space:nowrap}.slogan span{display:inline}.slogan span+span:before{content:'• ';color:#fff}
+ .wire{display:none}.top:before{top:26px}
+}
 </style>
 </head>
 <body>
-<img class="desk" src="desk.webp" alt="">
-<header><img src="logo.webp" alt="El Nokhba Learning Center"><div><h1>Front-End Development <span>(Angular)</span></h1><p id="lead">اكتب بياناتك وهتوصلنا على طول</p></div></header>
+<svg class="defs" aria-hidden="true"><defs>
+<linearGradient id="a" gradientUnits="userSpaceOnUse" x1="66" y1="700" x2="762" y2="500"><stop stop-color="#0a3fd0"/><stop offset=".45" stop-color="#0b50e6"/><stop offset="1" stop-color="#0c97ff"/></linearGradient>
+<linearGradient id="b" gradientUnits="userSpaceOnUse" x1="244" y1="900" x2="762" y2="700"><stop stop-color="#061f7c"/><stop offset=".4" stop-color="#0a2fa4"/><stop offset="1" stop-color="#0c66fa"/></linearGradient>
+<linearGradient id="c" gradientUnits="userSpaceOnUse" x1="444" y1="900" x2="946" y2="1150"><stop stop-color="#0b49d4"/><stop offset="1" stop-color="#0c80ff"/></linearGradient>
+<linearGradient id="d" gradientUnits="userSpaceOnUse" x1="1040" y1="64" x2="1040" y2="1482"><stop stop-color="#1391ff"/><stop offset=".3" stop-color="#14a6ff"/><stop offset="1" stop-color="#0c9cfc"/></linearGradient>
+<linearGradient id="e" gradientUnits="userSpaceOnUse" x1="444" y1="1000" x2="1128" y2="1400"><stop stop-color="#061f7c"/><stop offset="1" stop-color="#0b58e2"/></linearGradient>
+<g id="nl"><path fill="url(#a)" d="M66 124 762 562V752L244 434V1284Q130 1410 66 1562Z"/><path fill="url(#b)" d="M244 434 762 752V838L322 570V1148L244 1284Z"/><path fill="#0a35a6" d="M322 1148 532 1280 244 1284Z"/><path fill="#071f78" d="M244 1284 532 1280 66 1562Q130 1410 244 1284Z"/></g>
+<g id="nr"><path fill="#4cc6ff" d="M1135 64 690 307 946 300Z"/><path fill="#0b4ad6" d="M690 307 946 300V380L904 426Z"/><path fill="#0c5dfb" d="M904 426 946 300V1086L904 1060Z"/><path fill="url(#c)" d="M444 780 946 1086V1290L444 972Z"/><path fill="url(#d)" d="M946 300 1135 64 1128 1482Q1060 1390 946 1290Z"/><path fill="url(#e)" d="M444 972 946 1290Q1060 1390 1128 1482L444 1050Z"/></g>
+</defs></svg>
 
+<div class="brand">
+  <svg class="n" viewBox="60 60 1080 1506" aria-hidden="true"><use class="l" href="#nl"/><use class="r" href="#nr"/></svg>
+  <div class="words en">
+    <div class="name">EL NOKHBA<small>LEARNING CENTER</small></div>
+    <p class="slogan"><span>Learn</span> <span>Practice</span> <span>Work</span></p>
+  </div>
+  <svg class="wire" viewBox="0 0 230 44" aria-hidden="true"><path d="M14 12H182L204 34V44"/></svg>
+</div>
+
+<main>
+<div class="in">
 <form id="form" novalidate>
+  <div class="top"><h1>سجّل مكانك في الكورس</h1><p><span class="en">Front-End Development (Angular)</span></p></div>
   <div class="f"><label for="name">الاسم بالكامل</label><input id="name" autocomplete="name" maxlength="80" aria-describedby="e-name"><p class="e" id="e-name"></p></div>
   <div class="f"><label for="phone">رقم الموبايل</label><input id="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="01xxxxxxxxx" aria-describedby="e-phone"><p class="e" id="e-phone"></p></div>
   <div class="f"><label for="mail">الجيميل</label><input id="mail" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="100" placeholder="name@gmail.com" aria-describedby="e-mail"><p class="e" id="e-mail"></p></div>
   <div class="f"><label for="college">الكلية</label><select id="college" required aria-describedby="e-college"><option value="" disabled selected hidden>اختار كليتك</option></select><input id="other" maxlength="80" placeholder="اكتب اسم الكلية أو المعهد" aria-label="اسم الكلية أو المعهد" hidden><p class="e" id="e-college"></p></div>
-  <fieldset class="f"><legend>الفرقة</legend><div class="y" id="year"></div><p class="e" id="e-year"></p></fieldset>
+  <div class="f" role="radiogroup" aria-labelledby="yl"><label id="yl">الفرقة</label><div class="y" id="year"></div><p class="e" id="e-year"></p></div>
   <button id="send">سجّل</button><p class="e" id="e-send" role="alert"></p>
 </form>
 
-<section id="done" tabindex="-1" style="outline:0" hidden><h2></h2><p>راجع بياناتك مع المسؤول عن التسجيل.</p><dl></dl><button id="again" type="button">تسجيل طالب تاني</button></section>
+<section id="done" tabindex="-1" hidden><h1></h1><p>راجع بياناتك مع المسؤول عن التسجيل.</p>
+  <div class="card"><header><svg class="n" viewBox="60 60 1080 1506" aria-hidden="true"><use href="#nl"/><use href="#nr"/></svg><div class="name en">EL NOKHBA<small>LEARNING CENTER</small></div></header><dl></dl></div>
+  <button id="again" type="button">تسجيل طالب تاني</button></section>
+</div>
+<footer><span>كفر الشيخ، شارع الري، عمارة 14</span><a class="en" href="https://wa.me/201066383490">010 6638 3490</a></footer>
+</main>
 
 <script>
 // The answers go to a Google Form, which writes them in the registration sheet at once.
@@ -78,26 +168,30 @@ const clean = s => s.replace(/[\u0000-\u001f‎‏‪-‮]/g, ' ').replace(/\s+/
 const digits = s => s.replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 1776).replace(/\D/g, '').replace(/^(00)?20(?=1\d{9}$)/, '0');
 function err(k, t) { $('e-' + k).textContent = t; $('e-' + k).closest('.f')?.classList.toggle('bad', !!t); return !t; }
 function read() {
-  const p = digits($('phone').value), c = $('college').value, m = $('mail').value.replace(/[\s\u200e\u200f\u202a-\u202e]/g, '').toLowerCase(), mail = m && !m.includes('@') ? m + '@gmail.com' : m;
-  return { name: clean($('name').value), phone: /^01[0125]\d{8}$/.test(p) ? p.replace(/(...)(....)(....)/, '$1 $2 $3') : '', college: c === OTHER ? clean($('other').value) : c, year: form.year.value, mail: /^[a-z0-9][\w.+-]*@[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(mail) ? mail : '' };
+  const p = digits($('phone').value), c = $('college').value, m = $('mail').value.replace(/[\s‎‏‪-‮]/g, '').toLowerCase(), mail = m && !m.includes('@') ? m + '@gmail.com' : m, name = clean($('name').value);
+  return { name: name.includes(' ') ? name : '', phone: /^01[0125]\d{8}$/.test(p) ? p.replace(/(...)(....)(....)/, '$1 $2 $3') : '', college: c === OTHER ? clean($('other').value) : c, year: form.year.value, mail: /^[a-z0-9][\w.+-]*@[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(mail) ? mail : '' };
 }
-form.oninput = ev => { const k = ev.target.name || (ev.target.id === 'other' ? 'college' : ev.target.id); err(k, ''); };
+// each finished field lights its part of the line
+function light() { const v = read(); for (const k in v) $('e-' + k).closest('.f').classList.toggle('ok', !!v[k]); }
+form.oninput = ev => { err(ev.target.name || (ev.target.id === 'other' ? 'college' : ev.target.id), ''); light(); };
 form.onsubmit = async ev => {
   ev.preventDefault(); if ($('send').disabled) return;
-  const v = read(), ok = [err('name', v.name.includes(' ') ? '' : 'اكتب اسمك بالكامل'), err('phone', v.phone ? '' : 'الرقم لازم يكون 11 رقم ويبدأ بـ 01'), err('mail', v.mail ? '' : 'اكتب الجيميل صح، زي name@gmail.com'), err('college', v.college ? '' : $('college').value ? 'اكتب اسم الكلية' : 'اختار كليتك'), err('year', v.year ? '' : 'اختار الفرقة')];
+  const v = read(), ok = [err('name', v.name ? '' : 'اكتب اسمك بالكامل'), err('phone', v.phone ? '' : 'الرقم لازم يكون 11 رقم ويبدأ بـ 01'), err('mail', v.mail ? '' : 'اكتب الجيميل صح، زي name@gmail.com'), err('college', v.college ? '' : $('college').value ? 'اكتب اسم الكلية' : 'اختار كليتك'), err('year', v.year ? '' : 'اختار الفرقة')];
+  light();
   if (ok.includes(false)) { const f = form.querySelector('.bad'); (f.querySelector('#other:not([hidden])') || f.querySelector('input,select')).focus(); return; }
   err('send', ''); $('send').disabled = true; $('send').textContent = 'بيتسجل…';
   const data = new URLSearchParams(Object.entries(ENTRY).map(([k, id]) => ['entry.' + id, v[k]])), stop = new AbortController(), t = setTimeout(() => stop.abort(), 20000);
   try {
     await fetch(FORM, { method: 'POST', mode: 'no-cors', credentials: 'omit', body: data, signal: stop.signal });
-    $('done').querySelector('h2').textContent = `اتسجلت يا ${v.name.split(' ')[0]}`;
+    $('done').querySelector('h1').textContent = `اتسجلت يا ${v.name.split(' ')[0]}`;
     $('done').querySelector('dl').replaceChildren(...[['الاسم', v.name], ['الموبايل', v.phone], ['الجيميل', v.mail], ['الكلية', v.college], ['الفرقة', v.year]].map(([a, b]) => {
       const d = document.createElement('div'), x = document.createElement('dt'), y = document.createElement('dd'); x.textContent = a; y.textContent = b; if (b === v.phone || b === v.mail) y.dir = 'ltr'; d.append(x, y); return d; }));
-    form.hidden = $('lead').hidden = true; $('done').hidden = false; scrollTo(0, 0); $('done').focus({ preventScroll: true });
+    form.hidden = true; $('done').hidden = false; scrollTo(0, 0); $('done').focus({ preventScroll: true });
   } catch { err('send', 'البيانات موصلتش. اتأكد من النت ودوس سجّل تاني.'); }
   clearTimeout(t); $('send').disabled = false; $('send').textContent = 'سجّل';
 };
-$('again').onclick = () => { form.reset(); $('other').hidden = true; form.hidden = $('lead').hidden = false; $('done').hidden = true; $('name').focus(); };
+$('again').onclick = () => { form.reset(); light(); $('other').hidden = true; form.hidden = false; $('done').hidden = true; $('name').focus(); };
+light();
 </script>
 </body>
 </html>
