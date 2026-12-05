@@ -13,6 +13,7 @@
 <link rel="icon" href="logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500..800&family=Montserrat:wght@500..800&display=swap">
+<script>if (!matchMedia('(prefers-reduced-motion:reduce)').matches) document.documentElement.className = 'intro wait';</script>
 <style>
 /* IDEA     the logo, switched on: its circuit line runs down the form and lights up field by field
    COLOUR   navy #040b30, white, the logo's blues #0c3ce4 to #0c9cfc
@@ -37,11 +38,13 @@ body{font:600 16px/1.55 Cairo,Tahoma,sans-serif;color:var(--ink);min-height:100d
 .slogan span:nth-child(2){color:#39a9ff}
 .wire{position:absolute;right:calc(var(--r) - 20px);bottom:0;width:230px;height:44px;fill:none;stroke:#39a9ff;stroke-width:2}
 body:has(#done:not([hidden])) .wire{display:none}
-.l{animation:l .7s cubic-bezier(.2,.8,.2,1)}
-.r{animation:r .7s cubic-bezier(.2,.8,.2,1)}
-@keyframes l{from{transform:translate(-120px,-76px)}}
-@keyframes r{from{transform:translate(120px,76px)}}
-@media(prefers-reduced-motion:reduce){.l,.r{animation:none}}
+.name span{display:block}
+/* opening: the N is built, then the words are typed, then the line runs down to the form */
+.brand .n{overflow:visible}
+.brand .n use{transform-box:fill-box;transform-origin:50% 50%}
+.shine{opacity:0}
+.caret{position:absolute;width:3px;background:#39a9ff}
+.intro .brand .n,.intro .words,.wait .wire,.wait .top:before{visibility:hidden}
 
 /* form */
 main{background:#fff;padding:0 20px 26px}
@@ -109,7 +112,7 @@ footer a:hover{text-decoration:underline}
  .brand .n{height:78vh;left:8%;right:auto;top:-9vh}
  .words{right:auto;left:8%;top:auto;bottom:7vh;width:auto}
  .name{font-size:30px}.name small{font-size:15.2px}
- .slogan{font-size:clamp(26px,2.75vw,50px);margin-top:20px;white-space:nowrap}.slogan span{display:inline}.slogan span+span:before{content:'• ';color:#fff}
+ .slogan{font-size:clamp(26px,2.75vw,50px);margin-top:20px;white-space:nowrap}.slogan span{display:inline-block}.slogan span+span:before{content:'• ';color:#fff}
  .wire{display:none}.top:before{top:26px}
 }
 </style>
@@ -121,14 +124,16 @@ footer a:hover{text-decoration:underline}
 <linearGradient id="c" gradientUnits="userSpaceOnUse" x1="444" y1="900" x2="946" y2="1150"><stop stop-color="#0b49d4"/><stop offset="1" stop-color="#0c80ff"/></linearGradient>
 <linearGradient id="d" gradientUnits="userSpaceOnUse" x1="1040" y1="64" x2="1040" y2="1482"><stop stop-color="#1391ff"/><stop offset=".3" stop-color="#14a6ff"/><stop offset="1" stop-color="#0c9cfc"/></linearGradient>
 <linearGradient id="e" gradientUnits="userSpaceOnUse" x1="444" y1="1000" x2="1128" y2="1400"><stop stop-color="#061f7c"/><stop offset="1" stop-color="#0b58e2"/></linearGradient>
-<g id="nl"><path fill="url(#a)" d="M66 124 762 562V752L244 434V1284Q130 1410 66 1562Z"/><path fill="url(#b)" d="M244 434 762 752V838L322 570V1148L244 1284Z"/><path fill="#0a35a6" d="M322 1148 532 1280 244 1284Z"/><path fill="#071f78" d="M244 1284 532 1280 66 1562Q130 1410 244 1284Z"/></g>
-<g id="nr"><path fill="#4cc6ff" d="M1135 64 690 307 946 300Z"/><path fill="#0b4ad6" d="M690 307 946 300V380L904 426Z"/><path fill="#0c5dfb" d="M904 426 946 300V1086L904 1060Z"/><path fill="url(#c)" d="M444 780 946 1086V1290L444 972Z"/><path fill="url(#d)" d="M946 300 1135 64 1128 1482Q1060 1390 946 1290Z"/><path fill="url(#e)" d="M444 972 946 1290Q1060 1390 1128 1482L444 1050Z"/></g>
+<g id="nl"><path id="n1" fill="url(#a)" d="M66 124 762 562V752L244 434V1284Q130 1410 66 1562Z"/><path id="n2" fill="url(#b)" d="M244 434 762 752V838L322 570V1148L244 1284Z"/><path id="n3" fill="#0a35a6" d="M322 1148 532 1280 244 1284Z"/><path id="n4" fill="#071f78" d="M244 1284 532 1280 66 1562Q130 1410 244 1284Z"/></g>
+<g id="nr"><path id="n5" fill="#4cc6ff" d="M1135 64 690 307 946 300Z"/><path id="n6" fill="#0b4ad6" d="M690 307 946 300V380L904 426Z"/><path id="n7" fill="#0c5dfb" d="M904 426 946 300V1086L904 1060Z"/><path id="n8" fill="url(#c)" d="M444 780 946 1086V1290L444 972Z"/><path id="n9" fill="url(#d)" d="M946 300 1135 64 1128 1482Q1060 1390 946 1290Z"/><path id="n10" fill="url(#e)" d="M444 972 946 1290Q1060 1390 1128 1482L444 1050Z"/></g>
+<linearGradient id="s"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<clipPath id="nc"><use href="#n1"/><use href="#n2"/><use href="#n3"/><use href="#n4"/><use href="#n5"/><use href="#n6"/><use href="#n7"/><use href="#n8"/><use href="#n9"/><use href="#n10"/></clipPath>
 </defs></svg>
 
 <div class="brand">
-  <svg class="n" viewBox="60 60 1080 1506" aria-hidden="true"><use class="l" href="#nl"/><use class="r" href="#nr"/></svg>
+  <svg class="n" viewBox="60 60 1080 1506" aria-hidden="true"><g class="l"><use href="#n1"/><use href="#n2"/><use href="#n3"/><use href="#n4"/></g><g class="r"><use href="#n5"/><use href="#n6"/><use href="#n7"/><use href="#n8"/><use href="#n9"/><use href="#n10"/></g><g clip-path="url(#nc)"><rect class="shine" x="-500" y="0" width="420" height="1620" fill="url(#s)"/></g></svg>
   <div class="words en">
-    <div class="name">EL NOKHBA<small>LEARNING CENTER</small></div>
+    <div class="name"><span>EL NOKHBA</span><small>LEARNING CENTER</small></div>
     <p class="slogan"><span>Learn</span> <span>Practice</span> <span>Work</span></p>
   </div>
   <svg class="wire" viewBox="0 0 230 44" aria-hidden="true"><path d="M14 12H182L204 34V44"/></svg>
@@ -147,7 +152,7 @@ footer a:hover{text-decoration:underline}
 </form>
 
 <section id="done" tabindex="-1" hidden><h1></h1><p>راجع بياناتك مع المسؤول عن التسجيل.</p>
-  <div class="card"><header><svg class="n" viewBox="60 60 1080 1506" aria-hidden="true"><use href="#nl"/><use href="#nr"/></svg><div class="name en">EL NOKHBA<small>LEARNING CENTER</small></div></header><dl></dl></div>
+  <div class="card"><header><svg class="n" viewBox="60 60 1080 1506" aria-hidden="true"><use href="#nl"/><use href="#nr"/></svg><div class="name en"><span>EL NOKHBA</span><small>LEARNING CENTER</small></div></header><dl></dl></div>
   <button id="again" type="button">تسجيل طالب تاني</button></section>
 </div>
 <footer><span>كفر الشيخ، شارع الري، عمارة 14</span><a class="en" href="https://wa.me/201066383490">010 6638 3490</a></footer>
@@ -192,6 +197,44 @@ form.onsubmit = async ev => {
 };
 $('again').onclick = () => { form.reset(); light(); $('other').hidden = true; form.hidden = false; $('done').hidden = true; $('name').focus(); };
 light();
+
+// the opening. The form below works from the first moment.
+(async () => {
+  const root = document.documentElement, q = (s, e = document) => e.querySelector(s), all = s => [...document.querySelectorAll(s)], rest = ms => new Promise(r => setTimeout(r, ms));
+  if (!root.classList.contains('intro')) return;
+  try {
+    await Promise.race([document.fonts.ready, rest(1500)]);
+    if (document.hidden) await new Promise(r => document.addEventListener('visibilitychange', r, { once: true }));
+    const n = q('.brand .n'), words = q('.words'), B = q('.brand').getBoundingClientRect(), N = n.getBoundingClientRect();
+    const mid = `translate(${B.left + B.width / 2 - N.left - N.width / 2}px,${B.top + B.height / 2 - N.top - N.height / 2}px) scale(${Math.min(1, B.height * .8 / N.height)})`;
+    const go = (e, from, to, duration, delay = 0, easing = 'cubic-bezier(.16,1,.3,1)', more = {}) => e.animate([from, to], { duration, delay, easing, fill: 'backwards', ...more });
+    // 1. ten faces fly in, 2. the two halves lock together, 3. light crosses the mark, 4. it moves aside for the words
+    const from = [[-900, -300, -30], [-700, 500, 25], [-500, 700, 40], [-800, 600, -40], [700, -600, 40], [400, -800, -35], [600, -500, 25], [300, 900, -25], [1000, 200, 20], [700, 700, 30]], turn = [0, 8, 1, 7, 4, 3, 9, 2, 5, 6];
+    all('.brand .n use').slice(0, 10).forEach((u, i) => { const [x, y, a] = from[i]; go(u, { opacity: 0, transform: `translate(${x}px,${y}px) rotate(${a}deg)` }, { opacity: 1, transform: 'none' }, 1050, 500 + turn.indexOf(i) * 150, 'cubic-bezier(.2,.75,.2,1)'); });
+    go(q('.brand .l'), { transform: 'translate(-110px,-70px)' }, { transform: 'none' }, 480, 2900, 'cubic-bezier(.7,0,.2,1)');
+    go(q('.brand .r'), { transform: 'translate(110px,70px)' }, { transform: 'none' }, 480, 2900, 'cubic-bezier(.7,0,.2,1)');
+    q('.shine').animate([{ opacity: 1, transform: 'skewX(-20deg)' }, { opacity: 1, transform: 'translateX(2500px) skewX(-20deg)' }], { duration: 850, delay: 3350, easing: 'ease-in-out' });
+    const aside = go(n, { transform: mid }, { transform: 'none' }, 800, 4050, 'cubic-bezier(.65,0,.2,1)');
+    root.classList.remove('intro'); words.style.visibility = 'hidden';
+    await aside.finished; await rest(120);
+    // 5. the words are typed
+    const lines = [...words.querySelectorAll('span,small')], caret = document.createElement('i'); caret.className = 'caret'; words.append(caret);
+    const show = (l, i) => {
+      const r = document.createRange(), k = l.getBoundingClientRect(), w = words.getBoundingClientRect(), t = l.firstChild; r.setStart(t, 0); r.setEnd(t, Math.max(i, 1));
+      const c = r.getBoundingClientRect(), x = i ? c.right : k.left, h = parseFloat(getComputedStyle(l).fontSize);
+      l.style.clipPath = `inset(-20% ${k.right - x - (i ? 1 : 0)}px -20% -9px)`;
+      caret.style.cssText = `left:${x - w.left + 3}px;top:${c.top - w.top + (c.height - h) / 2}px;height:${h}px`;
+    };
+    lines.forEach(l => show(l, 0)); words.style.visibility = '';
+    for (const l of lines) { const big = l.closest('.slogan'); for (let i = 0; i <= l.firstChild.length; i++) { show(l, i); await rest(big ? 95 : l.tagName === 'SMALL' ? 32 : 60); } l.style.clipPath = ''; await rest(big ? 230 : 90); }
+    caret.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, iterations: 3, easing: 'steps(2,jump-none)' }).finished.then(() => caret.remove());
+    // 6. the line leaves the N and reaches every field
+    const path = q('.wire path'), len = path.getTotalLength(); root.classList.remove('wait');
+    path.animate([{ strokeDasharray: len, strokeDashoffset: len }, { strokeDasharray: len, strokeDashoffset: 0 }], { duration: 600, easing: 'ease-in' });
+    q('.top').animate([{ transform: 'scaleY(0)', transformOrigin: 'top' }, { transform: 'none', transformOrigin: 'top' }], { pseudoElement: '::before', duration: 250, delay: 600, fill: 'backwards' });
+    all('.f').forEach((f, i) => f.animate([{}, { transform: 'scale(1.5)', borderColor: '#0c9cfc', boxShadow: '0 0 0 6px #0c9cfc40' }, {}], { pseudoElement: '::after', duration: 500, delay: 800 + i * 120 }));
+  } finally { root.classList.remove('intro', 'wait'); q('.words').style.visibility = ''; all('.words span,.words small').forEach(l => l.style.clipPath = ''); }
+})();
 </script>
 </body>
 </html>
