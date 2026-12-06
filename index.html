@@ -37,7 +37,6 @@ body{font:600 16px/1.55 Cairo,Tahoma,sans-serif;color:var(--ink);min-height:100d
 .slogan span{display:block}
 .slogan span:nth-child(2){color:#39a9ff}
 .wire{position:absolute;right:calc(var(--r) - 20px);bottom:0;width:230px;height:44px;fill:none;stroke:#39a9ff;stroke-width:2}
-body:has(#done:not([hidden])) .wire{display:none}
 .name span{display:block}
 /* opening: the N is built, then the words are typed, then the line runs down to the form */
 .brand .n{overflow:visible}
@@ -84,19 +83,24 @@ button:active{background:#0929a8}
 button:disabled{opacity:.65}
 button:focus-visible{outline:2.5px solid var(--sky);outline-offset:3px}
 
-/* after registering */
-#done{padding-top:24px;outline:0}
-#done>p{color:var(--soft);margin:2px 0 16px}
-#done h1{font-size:24px;overflow-wrap:anywhere}
-.card{position:relative;overflow:hidden;border-radius:10px;padding:18px 18px 8px;color:#fff;background:radial-gradient(90% 130% at 0 30%,#0b2a9c,#071a66 45%,var(--navy))}
-.card header{display:flex;align-items:center;gap:10px;direction:ltr;padding-bottom:14px}
-.card .n{position:static;height:44px}
-.card .name{font-size:17px}
-.card .name small{font-size:8.6px}
-dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #ffffff2b}
-dt{color:#9fd3ff;font-size:14px;flex:none}
-dd{text-align:left;overflow-wrap:anywhere}
-#again{background:#fff;color:var(--blue);border:1.5px solid #a9b6dc;font-size:16px;font-weight:700;margin-top:16px;height:50px}
+/* after registering: thanks with a 5 second count, then the session ends */
+#bye{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:#040b30e6;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);outline:0;animation:in .3s ease-out}
+#bye[hidden]{display:none}
+.bye{width:100%;max-width:360px;text-align:center;color:#fff;border-radius:16px;padding:30px 22px 26px;background:radial-gradient(110% 90% at 50% 0,#0b2a9c,#071a66 50%,var(--navy));border:1px solid #ffffff1f;box-shadow:0 30px 60px -20px #000c}
+.ring{position:relative;width:118px;height:118px;margin:0 auto 18px}
+.ring svg:first-child{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:7}
+.ring .bg{stroke:#ffffff1c}
+.ring .fg{stroke:#39a9ff;stroke-linecap:round;stroke-dasharray:327;stroke-dashoffset:0}
+#bye.run .fg{transition:stroke-dashoffset 5s linear;stroke-dashoffset:327}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 46px Montserrat,Arial,sans-serif}
+.ring .ok{display:none;width:52px;height:52px;fill:none;stroke:#39a9ff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.bye h2{font-size:24px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
+.bye p{color:#b9c6ef;font-size:15px;margin-top:6px}
+#bye.end b{display:none}#bye.end .ring .ok{display:block;margin:auto;position:absolute;inset:0}
+#bye.end .fg{stroke:transparent}
+@keyframes in{from{opacity:0}}
+body.fin form,body.fin .wire{display:none}
 
 footer{max-width:440px;margin:26px auto 0;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
 footer a{color:var(--blue);font-weight:700;text-decoration:none;white-space:nowrap}
@@ -151,12 +155,13 @@ footer a:hover{text-decoration:underline}
   <button id="send">سجّل</button><p class="e" id="e-send" role="alert"></p>
 </form>
 
-<section id="done" tabindex="-1" hidden><h1></h1><p>راجع بياناتك مع المسؤول عن التسجيل.</p>
-  <div class="card"><header><svg class="n" viewBox="60 60 1080 1506" aria-hidden="true"><use href="#nl"/><use href="#nr"/></svg><div class="name en"><span>EL NOKHBA</span><small>LEARNING CENTER</small></div></header><dl></dl></div>
-  <button id="again" type="button">تسجيل طالب تاني</button></section>
 </div>
 <footer><span>كفر الشيخ، شارع الري، عمارة 14</span><a class="en" href="https://wa.me/201066383490">010 6638 3490</a></footer>
 </main>
+<div id="bye" role="dialog" aria-modal="true" aria-labelledby="bye-t" tabindex="-1" hidden><div class="bye">
+  <div class="ring" aria-hidden="true"><svg viewBox="0 0 118 118"><circle class="bg" cx="59" cy="59" r="52"/><circle class="fg" cx="59" cy="59" r="52"/></svg><b id="bye-n">5</b><svg class="ok" viewBox="0 0 52 52"><path d="M14 27l8 8 16-17"/></svg></div>
+  <h2 id="bye-t"></h2><p id="bye-p" aria-live="polite"></p>
+</div></div>
 
 <script>
 // The answers go to a Google Form, which writes them in the registration sheet at once.
@@ -188,15 +193,31 @@ form.onsubmit = async ev => {
   const data = new URLSearchParams(Object.entries(ENTRY).map(([k, id]) => ['entry.' + id, v[k]])), stop = new AbortController(), t = setTimeout(() => stop.abort(), 20000);
   try {
     await fetch(FORM, { method: 'POST', mode: 'no-cors', credentials: 'omit', body: data, signal: stop.signal });
-    $('done').querySelector('h1').textContent = `اتسجلت يا ${v.name.split(' ')[0]}`;
-    $('done').querySelector('dl').replaceChildren(...[['الاسم', v.name], ['الموبايل', v.phone], ['الجيميل', v.mail], ['الكلية', v.college], ['الفرقة', v.year]].map(([a, b]) => {
-      const d = document.createElement('div'), x = document.createElement('dt'), y = document.createElement('dd'); x.textContent = a; y.textContent = b; if (b === v.phone || b === v.mail) y.dir = 'ltr'; d.append(x, y); return d; }));
-    form.hidden = true; $('done').hidden = false; scrollTo(0, 0); $('done').focus({ preventScroll: true });
+    clearTimeout(t); thanks(v.name.split(' ')[0]); return;
   } catch { err('send', 'البيانات موصلتش. اتأكد من النت ودوس سجّل تاني.'); }
   clearTimeout(t); $('send').disabled = false; $('send').textContent = 'سجّل';
 };
-$('again').onclick = () => { form.reset(); light(); $('other').hidden = true; form.hidden = false; $('done').hidden = true; $('name').focus(); };
 light();
+
+// One registration per scan: thanks for 5 seconds, then the session ends. Another student scans the QR again.
+const DONE = 'nokhba-done';
+function thanks(first) {
+  try { sessionStorage.setItem(DONE, '1'); } catch {}
+  form.reset(); document.body.classList.add('fin'); scrollTo(0, 0);
+  $('bye-t').textContent = `شكراً يا ${first}! 🎉`;
+  $('bye-p').textContent = 'بياناتك وصلتنا، وأهلاً بيك في النخبة. هنكلمك قريب بميعاد جروبك.';
+  const box = $('bye'); box.hidden = false; box.focus();
+  requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('run')));
+  let n = 5; const tick = setInterval(() => { $('bye-n').textContent = --n; if (n <= 0) { clearInterval(tick); ended(); } }, 1000);
+}
+function ended() {
+  try { sessionStorage.setItem(DONE, '1'); } catch {}
+  document.body.classList.add('fin');
+  const box = $('bye'); box.hidden = false; box.classList.add('end');
+  $('bye-t').textContent = 'الجلسة انتهت';
+  $('bye-p').textContent = 'علشان تسجّل طالب تاني، امسح الـ QR من جديد.';
+}
+try { if (sessionStorage.getItem(DONE)) ended(); } catch {}
 
 // the opening. The form below works from the first moment.
 (async () => {
