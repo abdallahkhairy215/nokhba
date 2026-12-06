@@ -164,8 +164,10 @@ footer a:hover{text-decoration:underline}
 </div></div>
 
 <script>
-// The answers go to a Google Form, which writes them in the registration sheet at once.
-const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSekROuhk2ynfHQ_OMlKdMtPTtc432Sy-V-PHpFjWJd-huiFHg/formResponse';
+// The answers go to the sheet's own script (API), which hands them to the Google Form and says whether Google took them.
+// If the script cannot be reached, they go straight to the Google Form as before.
+const API = 'https://script.google.com/macros/s/AKfycbxw5FRHnirspzwhwr7LAYA8ArNwIWXCdsRUuxJy2ubRGRes4bAVOeXr8spVYGsHjmQ8qw/exec';
+const FORM ='https://docs.google.com/forms/d/e/1FAIpQLSekROuhk2ynfHQ_OMlKdMtPTtc432Sy-V-PHpFjWJd-huiFHg/formResponse';
 const ENTRY = { name: 1978545704, phone: 1979616066, college: 261782535, year: 1958452307, mail: 532877152 };
 const COLLEGES = ['حاسبات ومعلومات', 'ذكاء اصطناعي', 'هندسة', 'علوم', 'تجارة', 'آداب', 'ألسن', 'حقوق', 'تربية', 'تربية نوعية', 'تربية رياضية', 'زراعة', 'طب', 'طب أسنان', 'صيدلة', 'علاج طبيعي', 'طب بيطري', 'تمريض', 'علوم الثروة السمكية'], OTHER = 'كلية أو معهد تاني';
 const YEARS = [['1', 'الأولى'], ['2', 'التانية'], ['3', 'التالتة'], ['4', 'الرابعة'], ['5', 'الخامسة'], ['خريج', 'خريج']];
@@ -189,20 +191,42 @@ form.onsubmit = async ev => {
   const v = read(), ok = [err('name', v.name ? '' : 'اكتب اسمك بالكامل'), err('phone', v.phone ? '' : 'الرقم لازم يكون 11 رقم ويبدأ بـ 01'), err('mail', v.mail ? '' : 'اكتب الجيميل صح، زي name@gmail.com'), err('college', v.college ? '' : $('college').value ? 'اكتب اسم الكلية' : 'اختار كليتك'), err('year', v.year ? '' : 'اختار الفرقة')];
   light();
   if (ok.includes(false)) { const f = form.querySelector('.bad'); (f.querySelector('#other:not([hidden])') || f.querySelector('input,select')).focus(); return; }
+  // a likely typo in the address (gmial.com, gmail.con…) is shown once; sending again as it is means it is right
+  const typo = suggest(v.mail);
+  if (typo && warned !== v.mail) { warned = v.mail; $('e-mail').innerHTML = `قصدك <b class="en">${typo}</b>؟ <a href="#" id="fix">أيوه، صلّحه</a>`; $('e-mail').closest('.f').classList.add('bad'); $('fix').onclick = e => { e.preventDefault(); $('mail').value = typo; err('mail', ''); light(); $('send').focus(); }; return; }
   err('send', ''); $('send').disabled = true; $('send').textContent = 'بيتسجل…';
-  const data = new URLSearchParams(Object.entries(ENTRY).map(([k, id]) => ['entry.' + id, v[k]])), stop = new AbortController(), t = setTimeout(() => stop.abort(), 20000);
-  try {
-    await fetch(FORM, { method: 'POST', mode: 'no-cors', credentials: 'omit', body: data, signal: stop.signal });
-    clearTimeout(t); thanks(v.name.split(' ')[0]); return;
-  } catch { err('send', 'البيانات موصلتش. اتأكد من النت ودوس سجّل تاني.'); }
-  clearTimeout(t); $('send').disabled = false; $('send').textContent = 'سجّل';
+  const r = await send(v);
+  if (r === 'ok') return thanks(v.name.split(' ')[0]);
+  err('send', r === 'bad' ? 'في بيانات مش مظبوطة. راجعها ودوس سجّل تاني.' : 'البيانات موصلتش. اتأكد من النت ودوس سجّل تاني.');
+  $('send').disabled = false; $('send').textContent = 'سجّل';
 };
+let warned = '';
+async function send(v) {
+  const wait = ms => { const c = new AbortController(); setTimeout(() => c.abort(), ms); return c.signal; };
+  if (API) try {
+    const r = await (await fetch(API, { method: 'POST', credentials: 'omit', body: new URLSearchParams(v), signal: wait(25000) })).json();
+    return r.ok ? 'ok' : 'bad';
+  } catch {}
+  try {   // the script is out of reach: send straight to the Google Form
+    await fetch(FORM, { method: 'POST', mode: 'no-cors', credentials: 'omit', body: new URLSearchParams(Object.entries(ENTRY).map(([k, id]) => ['entry.' + id, v[k]])), signal: wait(20000) });
+    return 'ok';
+  } catch { return 'net'; }
+}
+// gmial.com, gmail.co, gmaill.com… → gmail.com (also for hotmail, yahoo and outlook)
+function suggest(mail) {
+  const [user, dom] = mail.split('@'), known = ['gmail.com', 'hotmail.com', 'yahoo.com', 'outlook.com'];
+  if (!dom || known.includes(dom)) return '';
+  const far = (a, b) => { const d = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = t; } } return d[b.length]; };
+  const best = known.map(k => [k, far(dom, k)]).sort((a, b) => a[1] - b[1])[0];
+  return best[1] <= 2 ? user + '@' + best[0] : '';
+}
 light();
 
 // One registration per scan: thanks for 5 seconds, then the session ends. Another student scans the QR again.
-const DONE = 'nokhba-done';
+// The end lasts 3 minutes, so a phone that opens the link again in the same tab later is not stuck on it.
+const DONE = 'nokhba-done', HOLD = 3 * 60 * 1000;
 function thanks(first) {
-  try { sessionStorage.setItem(DONE, '1'); } catch {}
+  try { sessionStorage.setItem(DONE, Date.now()); } catch {}
   form.reset(); document.body.classList.add('fin'); scrollTo(0, 0);
   $('bye-t').textContent = `شكراً يا ${first}! 🎉`;
   $('bye-p').textContent = 'بياناتك وصلتنا، وأهلاً بيك في النخبة. هنكلمك قريب بميعاد جروبك.';
@@ -211,13 +235,12 @@ function thanks(first) {
   let n = 5; const tick = setInterval(() => { $('bye-n').textContent = --n; if (n <= 0) { clearInterval(tick); ended(); } }, 1000);
 }
 function ended() {
-  try { sessionStorage.setItem(DONE, '1'); } catch {}
   document.body.classList.add('fin');
   const box = $('bye'); box.hidden = false; box.classList.add('end');
   $('bye-t').textContent = 'الجلسة انتهت';
   $('bye-p').textContent = 'علشان تسجّل طالب تاني، امسح الـ QR من جديد.';
 }
-try { if (sessionStorage.getItem(DONE)) ended(); } catch {}
+try { const t = +sessionStorage.getItem(DONE); if (t && Date.now() - t < HOLD) ended(); else sessionStorage.removeItem(DONE); } catch {}
 
 // the opening. The form below works from the first moment.
 (async () => {
