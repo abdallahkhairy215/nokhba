@@ -74,6 +74,9 @@ input:focus,select:focus{outline:2.5px solid var(--sky);outline-offset:-1px;bord
 .y span{display:grid;place-items:center;height:46px;border:1.5px solid #a9b6dc;border-radius:6px}
 .y input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
 .y input:focus-visible+span{outline:2.5px solid var(--sky);outline-offset:2px}
+.y.src{grid-template-columns:repeat(3,1fr)}
+.y.src label{font-size:14px}
+.y.src span{height:42px;padding:0 4px;text-align:center;line-height:1.2}
 .e{color:var(--bad);font-size:14px;margin-top:4px}
 .e:empty{display:none}
 .bad input:not([type=radio]),.bad select,.bad .y span{border-color:var(--bad)}
@@ -152,6 +155,7 @@ footer a:hover{text-decoration:underline}
   <div class="f"><label for="mail">الجيميل</label><input id="mail" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="100" placeholder="name@gmail.com" aria-describedby="e-mail"><p class="e" id="e-mail"></p></div>
   <div class="f"><label for="college">الكلية</label><select id="college" required aria-describedby="e-college"><option value="" disabled selected hidden>اختار كليتك</option></select><input id="other" maxlength="80" placeholder="اكتب اسم الكلية أو المعهد" aria-label="اسم الكلية أو المعهد" hidden><p class="e" id="e-college"></p></div>
   <div class="f" role="radiogroup" aria-labelledby="yl"><label id="yl">الفرقة</label><div class="y" id="year"></div><p class="e" id="e-year"></p></div>
+  <div class="f" role="radiogroup" aria-labelledby="sl"><label id="sl">عرفتنا منين؟</label><div class="y src" id="source"></div><p class="e" id="e-source"></p></div>
   <button id="send">سجّل</button><p class="e" id="e-send" role="alert"></p>
 </form>
 
@@ -168,12 +172,14 @@ footer a:hover{text-decoration:underline}
 // If the script cannot be reached, they go straight to the Google Form as before.
 const API = 'https://script.google.com/macros/s/AKfycbxw5FRHnirspzwhwr7LAYA8ArNwIWXCdsRUuxJy2ubRGRes4bAVOeXr8spVYGsHjmQ8qw/exec';
 const FORM ='https://docs.google.com/forms/d/e/1FAIpQLSekROuhk2ynfHQ_OMlKdMtPTtc432Sy-V-PHpFjWJd-huiFHg/formResponse';
-const ENTRY = { name: 1978545704, phone: 1979616066, college: 261782535, year: 1958452307, mail: 532877152 };
+const ENTRY = { name: 1978545704, phone: 1979616066, college: 261782535, year: 1958452307, mail: 532877152, source: 1149618824 };
 const COLLEGES = ['حاسبات ومعلومات', 'ذكاء اصطناعي', 'هندسة', 'علوم', 'تجارة', 'آداب', 'ألسن', 'حقوق', 'تربية', 'تربية نوعية', 'تربية رياضية', 'زراعة', 'طب', 'طب أسنان', 'صيدلة', 'علاج طبيعي', 'طب بيطري', 'تمريض', 'علوم الثروة السمكية'], OTHER = 'كلية أو معهد تاني';
+const SOURCES = ['بروشور', 'كارت', 'إعلان فيسبوك', 'صفحة النخبة', 'صاحب أو قريب', 'حاجة تانية'];
 const YEARS = [['1', 'الأولى'], ['2', 'التانية'], ['3', 'التالتة'], ['4', 'الرابعة'], ['5', 'الخامسة'], ['خريج', 'خريج']];
 const $ = id => document.getElementById(id), form = $('form');
 $('college').append(...[...COLLEGES, OTHER].map(c => new Option(c)));
 $('year').innerHTML = YEARS.map(([t, v]) => `<label><input type="radio" name="year" value="${v}" aria-label="${v}"><span>${t}</span></label>`).join('');
+$('source').innerHTML = SOURCES.map(v => `<label><input type="radio" name="source" value="${v}"><span>${v}</span></label>`).join('');
 $('college').onchange = () => { const o = $('college').value === OTHER; $('other').hidden = !o; if (o) $('other').focus(); };
 
 const clean = s => s.replace(/[\u0000-\u001f‎‏‪-‮]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^[=+@-]+/, '');
@@ -181,14 +187,14 @@ const digits = s => s.replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(/
 function err(k, t) { $('e-' + k).textContent = t; $('e-' + k).closest('.f')?.classList.toggle('bad', !!t); return !t; }
 function read() {
   const p = digits($('phone').value), c = $('college').value, m = $('mail').value.replace(/[\s‎‏‪-‮]/g, '').toLowerCase(), mail = m && !m.includes('@') ? m + '@gmail.com' : m, name = clean($('name').value);
-  return { name: name.includes(' ') ? name : '', phone: /^01[0125]\d{8}$/.test(p) ? p.replace(/(...)(....)(....)/, '$1 $2 $3') : '', college: c === OTHER ? clean($('other').value) : c, year: form.year.value, mail: /^[a-z0-9][\w.+-]*@[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(mail) ? mail : '' };
+  return { name: name.includes(' ') ? name : '', phone: /^01[0125]\d{8}$/.test(p) ? p.replace(/(...)(....)(....)/, '$1 $2 $3') : '', college: c === OTHER ? clean($('other').value) : c, year: form.year.value, source: form.source.value, mail: /^[a-z0-9][\w.+-]*@[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(mail) ? mail : '' };
 }
 // each finished field lights its part of the line
 function light() { const v = read(); for (const k in v) $('e-' + k).closest('.f').classList.toggle('ok', !!v[k]); }
 form.oninput = ev => { err(ev.target.name || (ev.target.id === 'other' ? 'college' : ev.target.id), ''); light(); };
 form.onsubmit = async ev => {
   ev.preventDefault(); if ($('send').disabled) return;
-  const v = read(), ok = [err('name', v.name ? '' : 'اكتب اسمك بالكامل'), err('phone', v.phone ? '' : 'الرقم لازم يكون 11 رقم ويبدأ بـ 01'), err('mail', v.mail ? '' : 'اكتب الجيميل صح، زي name@gmail.com'), err('college', v.college ? '' : $('college').value ? 'اكتب اسم الكلية' : 'اختار كليتك'), err('year', v.year ? '' : 'اختار الفرقة')];
+  const v = read(), ok = [err('name', v.name ? '' : 'اكتب اسمك بالكامل'), err('phone', v.phone ? '' : 'الرقم لازم يكون 11 رقم ويبدأ بـ 01'), err('mail', v.mail ? '' : 'اكتب الجيميل صح، زي name@gmail.com'), err('college', v.college ? '' : $('college').value ? 'اكتب اسم الكلية' : 'اختار كليتك'), err('year', v.year ? '' : 'اختار الفرقة'), err('source', v.source ? '' : 'اختار عرفتنا منين')];
   light();
   if (ok.includes(false)) { const f = form.querySelector('.bad'); (f.querySelector('#other:not([hidden])') || f.querySelector('input,select')).focus(); return; }
   // a likely typo in the address (gmial.com, gmail.con…) is shown once; sending again as it is means it is right
